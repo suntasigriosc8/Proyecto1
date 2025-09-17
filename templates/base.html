@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{% block title %}{{ title or "Mi sitio Web" }}{% endblock %}</title>
+  <title>{% block title %}{{ title or "Mi sitio Flask" }}{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
   {% block extra_css %}{% endblock %}
 </head>
@@ -33,7 +33,7 @@
   </main>
 
   <footer class="site-footer">
-    <small>© 2025 Derechos reservados del autor</small>
+    <small>© 2025 Derechos de autor</small>
   </footer>
 
   {% block extra_js %}{% endblock %}

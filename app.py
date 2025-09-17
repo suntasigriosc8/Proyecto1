@@ -34,7 +34,6 @@ def contacto():
         correo = request.form.get("correo")
         mensaje = request.form.get("mensaje")
 
-        # Aquí podrías guardar los datos en una base de datos o enviar un email
         flash(f"Gracias {nombre}, hemos recibido tu mensaje.", "success")
         return redirect(url_for("contacto"))
 
