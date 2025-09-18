@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Formulario de Producto{% endblock %}
+
+{% block content %}
+  <h1>{{ title or 'Producto' }}</h1>
+
+  <form method="post" action="">
+    {{ form.hidden_tag() }}
+
+    {% if form.id %}
+      {{ form.id }}
+    {% endif %}
+
+    <div>
+      <label for="{{ form.nombre.id }}">{{ form.nombre.label.text }}</label><br>
+      {{ form.nombre(class="form-control", id=form.nombre.id, size=40) }}
+      {% for error in form.nombre.errors %}
+        <div style="color:red;">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div>
+      <label for="{{ form.cantidad.id }}">{{ form.cantidad.label.text }}</label><br>
+      {{ form.cantidad(class="form-control", id=form.cantidad.id) }}
+      {% for error in form.cantidad.errors %}
+        <div style="color:red;">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div>
+      <label for="{{ form.precio.id }}">{{ form.precio.label.text }}</label><br>
+      {{ form.precio(class="form-control", id=form.precio.id, step="0.01") }}
+      {% for error in form.precio.errors %}
+        <div style="color:red;">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div style="margin-top:1rem;">
+      {{ form.submit(class="btn btn-primary") }}
+      <a href="{{ url_for('products') }}" class="btn btn-secondary" style="margin-left:0.5rem;">Cancelar</a>
+    </div>
+  </form>
+{% endblock %}
